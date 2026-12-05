@@ -10,6 +10,7 @@ TrickForgeMenu* TrickForgeMenu::create() {
     CC_SAFE_DELETE(ret);
     return nullptr;
 }
+
 bool TrickForgeMenu::init() {
     if (!FLAlertLayer::init(nullptr, "TRICKFORGE", "", "Close", nullptr, 360.f, false, 240.f, 1.f)) {
         return false;
@@ -40,6 +41,7 @@ bool TrickForgeMenu::init() {
     rebuildContent();
     return true;
 }
+
 void TrickForgeMenu::switchTab(CCObject* sender) {
     m_currentTab = sender->getTag();
     rebuildContent();
@@ -64,7 +66,7 @@ void TrickForgeMenu::rebuildContent() {
 
         auto toggle = CCMenuItemToggler::createWithStandardSprites(
             this,
-            nullptr,
+            menu_selector(TrickForgeMenu::onToggleEnabled),
             0.7f
         );
         toggle->toggle(g_tfConfig.enabled);
@@ -87,7 +89,7 @@ void TrickForgeMenu::rebuildContent() {
         info->setPosition({centerX, centerY});
         m_contentLayer->addChild(info);
     }
-   else if (m_currentTab == 2) {
+    else if (m_currentTab == 2) {
         auto title = CCLabelBMFont::create("Overlay & UI", "goldFont.fnt");
         title->setScale(0.65f);
         title->setPosition({centerX, centerY + 35.f});
@@ -108,9 +110,18 @@ void TrickForgeMenu::rebuildContent() {
         lbl->setPosition({centerX - 60.f, centerY});
         m_contentLayer->addChild(lbl);
     }
-    void TrickForgeMenu::onToggleHideInLevel(CCObject* sender) {
+}
+
+void TrickForgeMenu::onToggleEnabled(CCObject* sender) {
+    auto toggler = static_cast<CCMenuItemToggler*>(sender);
+    g_tfConfig.enabled = !toggler->isToggled();
+}
+
+void TrickForgeMenu::onToggleHideInLevel(CCObject* sender) {
     auto toggler = static_cast<CCMenuItemToggler*>(sender);
     g_tfConfig.hideInLevel = !toggler->isToggled();
 }
+
+void TrickForgeMenu::onClose(CCObject* sender) {
     this->removeFromParentAndCleanup(true);
 }
