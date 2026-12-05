@@ -87,7 +87,7 @@ void TrickForgeMenu::rebuildContent() {
         info->setPosition({centerX, centerY});
         m_contentLayer->addChild(info);
     }
-    else if (m_currentTab == 2) {
+   else if (m_currentTab == 2) {
         auto title = CCLabelBMFont::create("Overlay & UI", "goldFont.fnt");
         title->setScale(0.65f);
         title->setPosition({centerX, centerY + 35.f});
@@ -95,7 +95,7 @@ void TrickForgeMenu::rebuildContent() {
 
         auto toggle = CCMenuItemToggler::createWithStandardSprites(
             this,
-            nullptr,
+            menu_selector(TrickForgeMenu::onToggleHideInLevel),
             0.7f
         );
         toggle->toggle(g_tfConfig.hideInLevel);
@@ -108,8 +108,5 @@ void TrickForgeMenu::rebuildContent() {
         lbl->setPosition({centerX - 60.f, centerY});
         m_contentLayer->addChild(lbl);
     }
-}
-
-void TrickForgeMenu::onClose(CCObject* sender) {
     this->removeFromParentAndCleanup(true);
 }
