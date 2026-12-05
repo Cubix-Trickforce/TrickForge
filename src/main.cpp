@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <Geode/modify/PlayLayer.hpp>
 #include "ui/TrickForgeMenu.hpp"
 #include "settings/Config.hpp"
 
@@ -41,5 +42,19 @@ class $modify(TFMenuLayer, MenuLayer) {
             )->show();
         }
         TrickForgeMenu::create()->show();
+    }
+};
+
+class $modify(TFPlayLayer, PlayLayer) {
+    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+
+        if (g_tfConfig.hideInLevel) {
+            if (auto menu = this->getChildByID("trickforge-button-menu"_spr)) {
+                menu->setVisible(false);
+            }
+        }
+
+        return true;
     }
 };
