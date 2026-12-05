@@ -12,6 +12,7 @@ protected:
     void switchTab(CCObject* sender);
     void rebuildContent();
     void onClose(CCObject* sender);
+void onToggleHideInLevel(CCObject* sender);
 
 public:
     static TrickForgeMenu* create();
