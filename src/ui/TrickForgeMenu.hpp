@@ -11,8 +11,9 @@ protected:
     bool init() override;
     void switchTab(CCObject* sender);
     void rebuildContent();
+    void onToggleEnabled(CCObject* sender);
+    void onToggleHideInLevel(CCObject* sender);
     void onClose(CCObject* sender);
-void onToggleHideInLevel(CCObject* sender);
 
 public:
     static TrickForgeMenu* create();
