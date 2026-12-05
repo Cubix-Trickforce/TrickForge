@@ -108,5 +108,9 @@ void TrickForgeMenu::rebuildContent() {
         lbl->setPosition({centerX - 60.f, centerY});
         m_contentLayer->addChild(lbl);
     }
+    void TrickForgeMenu::onToggleHideInLevel(CCObject* sender) {
+    auto toggler = static_cast<CCMenuItemToggler*>(sender);
+    g_tfConfig.hideInLevel = !toggler->isToggled();
+}
     this->removeFromParentAndCleanup(true);
 }
